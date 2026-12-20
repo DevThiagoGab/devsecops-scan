@@ -1,0 +1,5 @@
+name: DAST local
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  zap: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {name: Iniciar API local, run: 'node app.mjs & for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/pedidos/1001 && exit 0; sleep 1; done; exit 1'}, {name: ZAP baseline, uses: zaproxy/action-baseline@v0.15.0, with: {target: 'http://127.0.0.1:3000/pedidos/1001', allow_issue_writing: false, fail_action: false}}]}

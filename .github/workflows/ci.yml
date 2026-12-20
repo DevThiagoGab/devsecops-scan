@@ -1,0 +1,19 @@
+name: Contrato da API
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar sintaxe
+        run: node --check app.mjs
+      - name: Validar contrato HTTP e minimizacao de dados
+        run: node --test --test-reporter=tap

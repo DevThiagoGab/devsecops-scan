@@ -16,7 +16,8 @@ export function createApp() {
       res.writeHead(code, {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff'
+        'X-Content-Type-Options': 'nosniff',
+        'Cross-Origin-Resource-Policy': 'same-origin'
       });
       res.end(JSON.stringify(body));
     }

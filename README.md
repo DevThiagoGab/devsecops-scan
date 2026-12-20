@@ -54,3 +54,6 @@ Os fluxos no GitHub Actions integram testes e segurança ao desenvolvimento. Rod
 Os avisos foram Non-Storable Content (o `no-store` é intencional para proteger a resposta) e ausência de Cross-Origin-Resource-Policy. Foi adicionado `Cross-Origin-Resource-Policy: same-origin` e um teste para o cabeçalho. Consulte o [relatório da primeira execução](https://github.com/DevThiagoGab/devsecops-scan/actions/runs/50694425371) e as execuções posteriores no Actions.
 
 O baseline é uma análise passiva e não substitui testes de segurança completos. O fluxo usa `fail_action: false`, então um resultado verde não significa ausência de avisos; revise o relatório. As análises cobrem apenas este exemplo local e não garantem segurança total.
+
+
+Na [execução DAST local #5](https://github.com/DevThiagoGab/devsecops-scan/actions/runs/50694669757), após adicionar o cabeçalho, o alerta CORP não se repetiu: 67 PASS, zero FAIL e um WARN de Non-Storable Content em quatro respostas 404. O spider ainda registrou 404 na raiz. O teste do cabeçalho passou na execução Contrato da API #8.

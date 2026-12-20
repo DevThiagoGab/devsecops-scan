@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Publica apenas os campos previstos mesmo quando o cadastro muda
+ok 1 - Publica apenas os campos previstos mesmo quando o cadastro muda
+  ---
+  duration_ms: 8.4665
+  type: 'test'
+  ...
+# Subtest: Entrega o resumo do pedido em JSON
+ok 2 - Entrega o resumo do pedido em JSON
+  ---
+  duration_ms: 27.8929
+  type: 'test'
+  ...
+# Subtest: Retorna 404 para pedido desconhecido
+ok 3 - Retorna 404 para pedido desconhecido
+  ---
+  duration_ms: 4.9939
+  type: 'test'
+  ...
+# Subtest: Aceita somente leitura
+ok 4 - Aceita somente leitura
+  ---
+  duration_ms: 3.5736
+  type: 'test'
+  ...
+# Subtest: Define a politica de cache e tipo em respostas de sucesso e erro
+ok 5 - Define a politica de cache e tipo em respostas de sucesso e erro
+  ---
+  duration_ms: 5.4869
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 300.0493

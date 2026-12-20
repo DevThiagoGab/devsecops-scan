@@ -41,18 +41,16 @@ Os [resultados locais em TAP](testes-locais.tap) registram cinco testes aprovado
 
 O [histórico do Actions](https://github.com/DevThiagoGab/devsecops-scan/actions) permite conferir o evento, o commit e os logs de cada execução remota.
 
-## Escopo da análise
+## Análise automatizada de segurança
 
-Esta versão cobre testes de contrato e controles de privacidade. A etapa de análise automatizada de segurança da atividade continua pendente.
+Os fluxos no GitHub Actions integram testes e segurança ao desenvolvimento. Rodam em push, pull request e, quando configurado, manualmente.
 
-| Tipo | Objeto de análise | Situação |
-| --- | --- | --- |
-| SAST | Código da aplicação | Pendente |
-| SCA | Componentes e dependências | Pendente |
-| DAST | Aplicação em execução | Pendente |
+**SAST:** [CodeQL Advanced](.github/workflows/codeql.yml) analisa JavaScript. A [primeira execução](https://github.com/DevThiagoGab/devsecops-scan/actions/runs/50694218931) concluiu com sucesso. Consulte alertas em Security e logs no Actions.
 
-Ainda não há relatório de ferramenta de segurança. Os cinco testes não permitem concluir que a aplicação esteja livre de vulnerabilidades.
+**SCA:** [npm audit](.github/workflows/sca.yml) usa `--audit-level=high`. A execução SCA npm #1 reportou zero vulnerabilidades. O lockfile não contém dependências npm; esse resultado não avalia o runtime Node.js.
 
-## Conclusão
+**DAST:** [ZAP Baseline](.github/workflows/dast.yml) analisa passivamente `/pedidos/1001` no runner local. A execução DAST local #1 gerou relatório: 66 PASS, zero FAIL e dois avisos. O spider recebeu 404 na raiz; o alvo retornou 200.
 
-O projeto aplica Shift Left ao verificar a minimização de dados desde a primeira alteração, antes da entrega. A equipe consegue reproduzir a mesma regra localmente e revisar o resultado no pull request. Essa responsabilidade compartilhada entre desenvolvimento e operação é uma contribuição prática ao DevSecOps. A cobertura atual se limita às regras declaradas nos testes.
+Os avisos foram Non-Storable Content (o `no-store` é intencional para proteger a resposta) e ausência de Cross-Origin-Resource-Policy. Foi adicionado `Cross-Origin-Resource-Policy: same-origin` e um teste para o cabeçalho. Consulte o [relatório da primeira execução](https://github.com/DevThiagoGab/devsecops-scan/actions/runs/50694425371) e as execuções posteriores no Actions.
+
+O baseline é uma análise passiva e não substitui testes de segurança completos. O fluxo usa `fail_action: false`, então um resultado verde não significa ausência de avisos; revise o relatório. As análises cobrem apenas este exemplo local e não garantem segurança total.

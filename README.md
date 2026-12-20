@@ -57,3 +57,10 @@ O baseline é uma análise passiva e não substitui testes de segurança complet
 
 
 Na [execução DAST local #5](https://github.com/DevThiagoGab/devsecops-scan/actions/runs/50694669757), após adicionar o cabeçalho, o alerta CORP não se repetiu: 67 PASS, zero FAIL e um WARN de Non-Storable Content em quatro respostas 404. O spider ainda registrou 404 na raiz. O teste do cabeçalho passou na execução Contrato da API #8.
+
+
+## Fluxo e conclusão
+
+Após push ou pull request na main, os workflows independentes executam no CI, sem deploy. O CodeQL analisa o código e publica alertas em Security; o npm audit falha a etapa para vulnerabilidades altas ou críticas. O fluxo DAST inicia a API local e gera um relatório, mas não falha a etapa por alertas com `fail_action: false`. Os fluxos por si só não configuram bloqueio de merge.
+
+Ao incorporar verificações de segurança ao desenvolvimento, a solução aplica DevSecOps e antecipa a identificação e o tratamento de problemas (Shift Left). Os resultados precisam ser revisados e não substituem uma avaliação completa.

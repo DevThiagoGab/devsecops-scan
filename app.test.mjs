@@ -41,6 +41,7 @@ test('Define a politica de cache e tipo em respostas de sucesso e erro', async (
     const { headers } = await fetch(base + path);
     assert.equal(headers.get('cache-control'), 'no-store');
     assert.equal(headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(headers.get('cross-origin-resource-policy'), 'same-origin');
   }
 });
 
